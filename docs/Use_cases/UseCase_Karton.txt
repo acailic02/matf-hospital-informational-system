@@ -1,0 +1,14 @@
+Pregled kartona
+
+Slučaj upotrebe: Pregled kartona
+Kratak opis: Korisnik zahteva informacije o kartonu. Sistem pronalazi informacije o kartonu i pripadajućim analizama i prikazuje ih korisniku.
+Učesnici: Korisnik
+Preduslovi: Sistem je u funkciji. Korisnik je uspešno prijavljen na sistem. Za korisnika postoji karton u bazi podataka.
+Postuslovi: Korisniku su prikazane informacije o kartonu i pripadajućim analizama. Stanje sistema se ne menja.
+
+Osnovni tok:
+
+1. Korisnik zahteva informacije o kartonu.
+2. Sistem pronalazi informacije o kartonu.
+3. Sistem pronalazi informacije o analizama povezanim sa kartonom.
+4. Sistem prikazuje korisniku informacije o kartonu (terminima i analizama).

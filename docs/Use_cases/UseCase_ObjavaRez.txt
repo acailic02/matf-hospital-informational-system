@@ -1,0 +1,25 @@
+Objava rezultata:
+
+Slučaj upotrebe: Objava rezultata
+Kratak opis: Korisnik pristupa informacijama o analizama izabranog termina, bira analizu i unosi rezultat (otprema fajl). 
+Sistem kreira rezultat, postavlja ga uz analizu i obaveštava korisnika o uspehu ili neuspehu. 
+Proces se može ponavljati više puta u zavisnosti od broja analiza za koje treba objaviti rezultate.
+Učesnici: Korisnik
+Preduslovi: Sistem je u funkciji. Korisnik je uspešno prijavljen na sistem. Postoji termin sa pripadajućim analizama u bazi podataka.
+Postuslovi: Rezultat je kreiran, povezan sa analizom i sačuvan u bazi podataka.
+Napomena: Koraci unosa rezultata mogu se ponavljati sukcesivno dok god korisnik ima rezultate koje treba da objavi.
+
+Osnovni tok:
+
+1. Korisnik zahteva informacije o analizama termina.
+2. Sistem pronalazi informacije o analizama.
+3. Sistem prikazuje korisniku informacije o analizama.
+4. Korisnik bira analizu i unosi rezultat (fajl).
+5. Sistem kreira novi rezultat.
+6. Sistem postavlja rezultat uz izabranu analizu.
+7. Sistem obaveštava korisnika o uspehu ili neuspehu operacije.
+
+Alternativni tokovi:
+
+A1: Neispravan ili nepodržan fajl
+Ukoliko u koraku 5 sistem utvrdi da fajl nije validan (npr. neodgovarajući format ili prekoračena dozvoljena veličina), rezultat se ne kreira i sistem obaveštava korisnika o neuspehu. Osnovni tok se nastavlja u koraku 4.
