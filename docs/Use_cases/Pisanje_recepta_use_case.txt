@@ -1,0 +1,56 @@
+Slučaj upotrebe: Pisanje recepta
+
+Kratak opis: Doktor piše recept kojim pacijentu propisuje lekove koje pacijent preuzima u apoteci ili terapiju koju mu daje medicinska sestra.
+
+Učesnici: Doktor
+
+Preduslovi: Sistem je u funkciji. Doktor ima pristup internetu i prijavljen je na svoj nalog. Doktor je obavio pregled pacijenta ili je pregled u toku.
+
+Postuslovi: Recept je sačuvan u kartonu pacijenta sa statusom „aktivan“. Propisani lekovi su vidljivi farmaceutu, a propisana terapija je dodata na listu terapija medicinskih sestara. Pacijent je obavešten o novom receptu. Ako doktor ne potvrdi recept, recept se ne čuva.
+
+Osnovni tok:
+1. Doktor pokreće pisanje recepta iz pregleda u toku ili iz kartona pacijenta.
+2. Sistem prikazuje formular za recept sa podacima o pacijentu, njegovim alergijama i aktivnoj terapiji.
+3. Doktor bira lek ili terapiju iz šifarnika.
+4. Sistem proverava da li je pacijent alergičan na izabrani lek ili terapiju i da li oni stupaju u interakciju sa aktivnom terapijom pacijenta.
+5. Sistem proverava da li su izabrani lek ili terapija dostupni u apoteci.
+6. Doktor unosi količinu, dozu, način primene, učestalost i trajanje.
+7. Ukoliko doktor želi da propiše još jedan lek ili terapiju, tok se vraća na korak 3.
+8. Sistem prikazuje podatke o receptu i traži potvrdu.
+9. Doktor potvrđuje recept klikom na dugme „Potvrdi“.
+10. Sistem proverava podatke iz recepta.
+11. Sistem dodeljuje receptu jedinstveni broj i čuva ga u kartonu pacijenta sa statusom „aktivan“.
+12. Ukoliko recept sadrži lekove, sistem ih prosleđuje apoteci, gde postaju vidljivi farmaceutu.
+13. Ukoliko recept sadrži terapiju, sistem pravi raspored davanja terapije i dodaje ga na listu terapija medicinskih sestara.
+14. Sistem obaveštava pacijenta o novom receptu.
+15. Sistem obaveštava doktora da je recept uspešno sačuvan.
+
+Alternativni tok:
+A1: Pacijent je alergičan na izabrani lek ili terapiju
+1. Sistem u koraku 4 utvrđuje da je pacijent alergičan na izabrani lek ili terapiju.
+2. Sistem prikazuje upozorenje i ne dozvoljava dodavanje na recept.
+3. Tok se vraća na korak 3 osnovnog toka, gde doktor bira drugi lek ili terapiju.
+A2: Interakcija sa aktivnom terapijom
+1. Sistem u koraku 4 utvrđuje da izabrani lek ili terapija stupaju u interakciju sa aktivnom terapijom pacijenta.
+2. Sistem prikazuje upozorenje sa opisom interakcije.
+3. Ukoliko doktor bira drugi lek ili terapiju, tok se vraća na korak 3 osnovnog toka.
+4. Ukoliko doktor zadržava izabrani lek ili terapiju, unosi obrazloženje i tok se nastavlja u koraku 5 osnovnog toka.
+A3: Lek ili terapija nisu dostupni
+1. Sistem u koraku 5 utvrđuje da izabrani lek ili terapija nisu dostupni u apoteci.
+2. Sistem obaveštava doktora i nudi zamenske lekove ili terapije sa istom aktivnom supstancom koji su dostupni.
+3. Ukoliko doktor bira zamenu, tok se vraća na korak 4 osnovnog toka.
+4. Ukoliko doktor zadržava izabrani lek ili terapiju, sistem obaveštava farmaceuta da je potrebno naručiti lek i tok se nastavlja u koraku 6 osnovnog toka.
+A4: Neispravno uneti podaci
+1. Sistem u koraku 10 utvrđuje da obavezno polje nije popunjeno ili da je podatak neispravan.
+2. Sistem označava to polje i obaveštava doktora.
+3. Doktor ispravlja podatke i tok se vraća na korak 8 osnovnog toka.
+A5: Greška pri čuvanju recepta
+1. Sistem u koraku 11 ne uspeva da sačuva recept u bazi podataka.
+2. Sistem obaveštava doktora da recept nije sačuvan.
+3. Tok se vraća na korak 8 osnovnog toka.
+
+Podtokovi: /
+
+Specijalni zahtevi: Recept može da napiše samo doktor. Sačuvan recept se ne može menjati, već doktor piše novi recept. Recept za lekove važi ograničeno vreme (na primer 30 dana od dana izdavanja), nakon čega farmaceut po njemu ne može izdati lek.
+
+Dodatne informacije: Recept sadrži broj recepta, podatke o pacijentu i doktoru, datum izdavanja i, za svaki lek ili terapiju, naziv i jačinu, količinu, dozu, način primene, učestalost i trajanje. Lek po receptu farmaceut izdaje kroz slučaj upotrebe Izdavanje lekova pacijentu, a lek kojeg nema na stanju naručuje kroz slučaj upotrebe Naručivanje lekova za dopunu zaliha. Propisanu terapiju, na primer injekciju ili infuziju, daje medicinska sestra kroz slučaj upotrebe Davanje terapije.

@@ -1,0 +1,59 @@
+Slučaj upotrebe: Davanje terapije
+
+Kratak opis: Medicinska sestra daje pacijentu terapiju koju je propisao doktor i evidentira je u sistemu.
+
+Učesnici: Medicinska sestra
+
+Preduslovi: Sistem je u funkciji. Sestra ima pristup internetu i prijavljena je na svoj nalog. Doktor je pacijentu propisao terapiju.
+
+Postuslovi: Davanje terapije je sačuvano u kartonu pacijenta, a status doze je promenjen u „data“. Ako sestra ne potvrdi unos, stanje terapije ostaje nepromenjeno.
+
+Osnovni tok:
+1. Sestra otvara listu terapija za tekući dan.
+2. Sistem prikazuje doze terapije koje treba dati, sortirane po vremenu davanja.
+3. Sestra bira dozu terapije koju daje.
+4. Sistem prikazuje podatke o pacijentu, lek, dozu, način primene, vreme davanja, alergije pacijenta i napomenu doktora.
+5. Sestra unosi broj kartona pacijenta radi potvrde identiteta.
+6. Sistem proverava da li broj kartona odgovara pacijentu kome je terapija propisana.
+7. Sestra daje terapiju pacijentu.
+8. Sestra unosi vreme davanja, datu dozu i napomenu.
+9. Ukoliko je pacijent imao neželjenu reakciju, osnovni tok se prebacuje na podtok P1.
+10. Sestra potvrđuje unos klikom na dugme „Potvrdi“.
+11. Sistem proverava unete podatke.
+12. Sistem čuva davanje terapije u kartonu pacijenta i menja status doze u „data“.
+13. Ukoliko je data poslednja doza, sistem menja status terapije u „završena“.
+14. Sistem obaveštava sestru da je davanje terapije uspešno sačuvano.
+
+Alternativni tok:
+A1: Nema terapija za tekući dan
+1. Sistem u koraku 2 utvrđuje da za tekući dan nema terapija koje treba dati.
+2. Sistem obaveštava sestru.
+3. Slučaj upotrebe se završava.
+A2: Identitet pacijenta se ne poklapa
+1. Sistem u koraku 6 utvrđuje da broj kartona ne odgovara pacijentu kome je terapija propisana.
+2. Sistem prikazuje upozorenje i ne dozvoljava nastavak.
+3. Tok se vraća na korak 5 osnovnog toka.
+A3: Terapija nije data
+1. Pacijent u koraku 7 odbija terapiju ili nije prisutan.
+2. Sestra označava dozu kao „nije data“ i unosi razlog.
+3. Sistem čuva razlog u kartonu pacijenta i obaveštava doktora koji je propisao terapiju.
+4. Slučaj upotrebe se završava.
+A4: Neispravno uneti podaci
+1. Sistem u koraku 11 utvrđuje da obavezno polje nije popunjeno ili da je podatak neispravan.
+2. Sistem označava to polje i obaveštava sestru.
+3. Sestra ispravlja podatke i tok se vraća na korak 10 osnovnog toka.
+A5: Greška pri čuvanju
+1. Sistem u koraku 12 ne uspeva da sačuva podatke u bazi podataka.
+2. Sistem obaveštava sestru da davanje terapije nije sačuvano.
+3. Tok se vraća na korak 10 osnovnog toka.
+
+Podtokovi:
+P1: Neželjena reakcija pacijenta
+1. Sestra unosi opis neželjene reakcije.
+2. Sistem čuva neželjenu reakciju u kartonu pacijenta.
+3. Sistem hitno obaveštava doktora koji je propisao terapiju.
+4. Osnovni tok se nastavlja u koraku 10.
+
+Specijalni zahtevi: Sestra može da evidentira samo terapiju koju je propisao doktor. Ista doza se ne može evidentirati dva puta. O nastavku terapije nakon neželjene reakcije odlučuje doktor.
+
+Dodatne informacije: Terapiju propisuje doktor kroz slučaj upotrebe Pisanje recepta, a sistem pravi raspored doza. Terapija može biti, na primer, injekcija, infuzija ili lek koji se daje na odeljenju, a način primene oralni, intravenski, intramuskularni ili subkutani.

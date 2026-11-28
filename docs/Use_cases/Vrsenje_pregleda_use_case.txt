@@ -1,0 +1,55 @@
+Slučaj upotrebe: Vršenje pregleda
+
+Kratak opis: Doktor obavlja zakazani pregled pacijenta, unosi anamnezu, nalaz i dijagnozu, po potrebi zahteva dodatne analize ili piše recept za lek ili terapiju, a sistem po završetku pregleda čuva izveštaj o pregledu u kartonu pacijenta.
+
+Učesnici: Doktor
+
+Preduslovi: Sistem je u funkciji. Doktor ima pristup internetu i prijavljen je na svoj nalog. Pacijent ima zakazan termin pregleda kod doktora.
+
+Postuslovi: Izveštaj o pregledu je sačuvan u kartonu pacijenta, a status termina je promenjen u „obavljen“. Pacijent je obavešten o novom izveštaju. Ako doktor ne završi pregled, termin ostaje u statusu „u toku“.
+
+Osnovni tok:
+1. Doktor otvara listu zakazanih termina za tekući dan.
+2. Sistem prikazuje termine sa podacima o pacijentima.
+3. Doktor bira termin i započinje pregled klikom na dugme „Započni pregled“.
+4. Sistem menja status termina u „u toku“ i prikazuje karton pacijenta.
+5. Doktor pregleda karton pacijenta i rezultate analiza.
+6. Doktor obavlja pregled i unosi anamnezu i nalaz.
+7. Ukoliko su potrebne dodatne analize, osnovni tok se prebacuje na podtok P1.
+8. Doktor unosi dijagnozu.
+9. Ukoliko je pacijentu potreban lek ili terapija, doktor pokreće slučaj upotrebe Pisanje recepta, nakon čega se tok nastavlja u koraku 10.
+10. Doktor unosi preporuke i napomenu.
+11. Doktor završava pregled klikom na dugme „Završi pregled“.
+12. Sistem proverava unete podatke.
+13. Sistem čuva izveštaj o pregledu u kartonu pacijenta i menja status termina u „obavljen“.
+14. Sistem obaveštava pacijenta o novom izveštaju.
+15. Sistem obaveštava doktora da je pregled uspešno završen.
+
+Alternativni tok:
+A1: Pacijent nije došao na pregled
+1. Doktor u koraku 3 označava termin kao propušten.
+2. Sistem menja status termina u „propušten“ i obaveštava pacijenta.
+3. Slučaj upotrebe se završava.
+A2: Rezultati zahtevanih analiza još nisu objavljeni
+1. Sistem u koraku 4 utvrđuje da pacijent ima zahtevane analize čiji rezultati još nisu objavljeni.
+2. Sistem označava te analize kao „na čekanju“ i obaveštava doktora.
+3. Tok se nastavlja u koraku 5 osnovnog toka.
+A3: Neispravno uneti podaci
+1. Sistem u koraku 12 utvrđuje da obavezno polje nije popunjeno ili da je podatak neispravan.
+2. Sistem označava to polje i obaveštava doktora.
+3. Doktor ispravlja podatke i tok se vraća na korak 11 osnovnog toka.
+A4: Greška pri čuvanju izveštaja
+1. Sistem u koraku 13 ne uspeva da sačuva izveštaj u bazi podataka.
+2. Sistem obaveštava doktora da pregled nije sačuvan, a uneti podaci ostaju u formi.
+3. Tok se vraća na korak 11 osnovnog toka.
+
+Podtokovi:
+P1: Zahtevanje dodatnih analiza
+1. Doktor bira analize koje pacijent treba da uradi.
+2. Sistem čuva tražene analize uz termin pregleda, čime postaju vidljive biohemičaru na listi potrebnih rezultata.
+3. Sistem obaveštava pacijenta o traženim analizama.
+4. Osnovni tok se nastavlja u koraku 8.
+
+Specijalni zahtevi: Pregled može da započne samo doktor kod koga je pacijent zakazan. Završen izveštaj o pregledu se ne može menjati, a ispravke se unose kao dopuna izveštaja.
+
+Dodatne informacije: Izveštaj o pregledu sadrži anamnezu, nalaz, dijagnozu (šifra po MKB-10 i opis), terapiju, preporuke i napomenu. Analize mogu biti, na primer, krvna slika, biohemijske analize ili analiza urina, a njihove rezultate unosi biohemičar kroz slučaj upotrebe Objava rezultata. Za razmatranje rezultata doktor može da zakaže kontrolni pregled kroz slučaj upotrebe Zakazivanje termina pregleda. Lekove i terapiju doktor propisuje kroz slučaj upotrebe Pisanje recepta.
