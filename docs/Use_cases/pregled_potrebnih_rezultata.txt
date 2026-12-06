@@ -1,0 +1,15 @@
+Slučaj upotrebe: Pregled potrebnih rezultata
+
+Kratak opis: Korisnik zahteva informacije o analizama za koje je potrebno dostaviti rezultate. Sistem pronalazi informacije o analizama i prikazuje ih korisniku.
+
+Učesnici: Korisnik
+
+Preduslovi: Sistem je u funkciji. Korisnik je uspešno prijavljen na sistem. Postoje kreirane analize u bazi podataka.
+
+Postuslovi: Korisniku su prikazane informacije o analizama. Stanje sistema se ne menja.
+
+Osnovni tok:
+
+1. Korisnik zahteva informacije o analizama.
+2. Sistem pronalazi informacije o analizama.
+3. Sistem prikazuje korisniku informacije o analizama.

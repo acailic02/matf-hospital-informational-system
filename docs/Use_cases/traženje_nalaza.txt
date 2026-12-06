@@ -1,8 +1,13 @@
 Slučaj upotrebe: Traženje nalaza
+
 Kratak opis: Pacijent pretražuje i bira željene nalaze kako bi ih pregledao ili preuzeo u okviru sistema.
+
 Učesnici: Pacijent
+
 Preduslovi: Sistem je u funkciji. Pacijent je prijavljen na sistem i ima obezbeđen pristup internetu.
+
 Postuslovi: Pacijentu su prikazani traženi nalazi i omogućeno njihovo pregledanje ili preuzimanje.
+
 Dodatne informacije: Nalazi se prikazuju u skladu sa pravima pristupa i raspoloživošću u sistemu.
 
 Osnovni tok:

@@ -1,8 +1,13 @@
 Slučaj upotrebe: Logovanje
+
 Kratak opis: Korisnik unosi svoje pristupne podatke kako bi se prijavio na sistem i pristupio svom nalogu.
+
 Učesnici: Korisnik
+
 Preduslovi: Sistem je u funkciji. Korisnik poseduje registrovan nalog na sistemu i ima obezbeđen pristup internetu.
+
 Postuslovi: Korisnik je uspešno prijavljen na sistem i prikazan mu je početni ekran njegovog naloga.
+
 Dodatne informacije: Sistem može ograničiti broj uzastopnih neuspešnih pokušaja prijave iz bezbednosnih razloga.
 
 Osnovni tok:

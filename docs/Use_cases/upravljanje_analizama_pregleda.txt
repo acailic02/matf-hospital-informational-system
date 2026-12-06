@@ -1,8 +1,12 @@
 Slucaj upotrebe: Upravljanje analizama pregleda
+
 Kratak opis: Korisnik pristupa listi pregleda, bira pregled i pripadajuće analize, te vrši otpremanje fajla sa rezultatima. 
 Sistem vrši validaciju fajla, čuva rezultat u bazi i ažurira status analize. Proces se može pokretati i ponavljati više puta u zavisnosti od broja dokumenata koje treba uneti.
+
 Ucesnici: Korisnik
+
 Preduslovi: Sistem je u funkciji. Korisnik je uspešno prijavljen na sistem. Postoje kreirani pregledi i analize u bazi podataka.
+
 Postuslovi: Rezultat analize je uspešno sačuvan u bazi podataka. Status analize je ažuriran.
 
 Napomena: Koraci procesa otpremanja se mogu ponavljati sukcesivno više puta dok god korisnik ima dokumente koje treba da učita u sistem.

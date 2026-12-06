@@ -1,8 +1,13 @@
 Slučaj upotrebe: Registracija
+
 Kratak opis: Korisnik unosi potrebne lične podatke kako bi kreirao novi nalog na sistemu.
+
 Učesnici: Korisnik
+
 Preduslovi: Sistem je u funkciji. Korisnik nema aktivan nalog na sistemu i ima obezbeđen pristup internetu.
+
 Postuslovi: Novi korisnički nalog je uspešno kreiran i korisnik je obavešten o uspešnoj registraciji.
+
 Dodatne informacije: Lozinka mora da ispunjava zadate bezbednosne kriterijume sistema.
 
 Osnovni tok:
