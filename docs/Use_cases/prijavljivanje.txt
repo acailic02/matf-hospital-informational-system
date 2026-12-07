@@ -1,4 +1,4 @@
-Slučaj upotrebe: Logovanje
+Slučaj upotrebe: Prijavljivanje
 
 Kratak opis: Korisnik unosi svoje pristupne podatke kako bi se prijavio na sistem i pristupio svom nalogu.
 

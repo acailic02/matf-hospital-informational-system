@@ -1,4 +1,4 @@
-Slucaj upotrebe: Upravljanje analizama pregleda
+Slucaj upotrebe: Upravljanje analizama
 
 Kratak opis: Korisnik pristupa listi pregleda, bira pregled i pripadajuće analize, te vrši otpremanje fajla sa rezultatima. 
 Sistem vrši validaciju fajla, čuva rezultat u bazi i ažurira status analize. Proces se može pokretati i ponavljati više puta u zavisnosti od broja dokumenata koje treba uneti.
